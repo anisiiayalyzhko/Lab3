@@ -1,0 +1,368 @@
+/* Загальні скидання та змінні */
+:root {
+    --primary-color: #14213d; /* Головний  колір */
+    --accent-color: #fca311;  /* Акцентний для кнопок/hover */
+    --text-color: #14213d;    /* Основний колір тексту */
+    --bg-color: #f4f7f6;      /* Фон */
+    --card-bg: #fff;          /* Фон карток */
+    --border-radius: 8px;
+    --max-width: 1200px;
+}
+
+* {
+    box-sizing: border-box; /* Спрощує роботу з розмірами */
+    margin: 0;
+    padding: 0;
+}
+
+/* Mobile-First: BODY - Grid Container (Одна колонка) */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    
+    /* CSS GRID: Налаштування загального макету сторінки */
+    display: grid;
+    grid-template-areas: 
+        "header"
+        "nav"
+        "content"
+        "footer";
+    /* Рядки: авто-висота для шапки/навігації/футера, 1fr для контенту (заповнює вільний простір) */
+    grid-template-rows: auto auto 1fr auto; 
+    min-height: 100vh;
+    font-size: 100%; /* Базовий розмір шрифту (1rem) */
+    padding-bottom: 0; /* Видаляємо padding, бо використовуємо Grid */
+}
+
+/* Адаптивна Типографіка (CLAMP) */
+h1 {
+    /* clamp(мінімальний розмір, відносний розмір, максимальний розмір) */
+    font-size: clamp(1.8rem, 5vw + 1rem, 3rem); 
+}
+
+h2 {
+    font-size: clamp(1.4rem, 4vw + 0.5rem, 2.5rem);
+}
+
+/* Контейнер для вмісту (в Grid Area) */
+main {
+    grid-area: content; /* Призначаємо область для Grid */
+    width: 95%; /* Відносні одиниці */
+    max-width: var(--max-width);
+    margin: 20px auto; 
+    padding: 20px;
+}
+
+/* Стилізація Шапки (Header) */
+#site-header {
+    grid-area: header; /* Призначаємо область для Grid */
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 30px 0;
+    text-align: center;
+    border-bottom: 5px solid var(--accent-color);
+}
+
+#site-header h1 {
+    margin-bottom: 5px;
+}
+
+#site-header img {
+    border-radius: 50%; /* Кругла аватарка */
+    border: 3px solid var(--accent-color);
+    margin-top: 15px;
+    max-width: 100px; /* Адаптивний розмір */
+    height: auto;
+}
+
+/* Стилізація Навігації (NAV - Flexbox) */
+#site-nav {
+    grid-area: nav; /* Призначаємо область для Grid */
+    background-color: #333;
+    padding: 10px 0;
+}
+
+#site-nav ul {
+    list-style: none; /* Прибираємо маркери */
+    /* FLEXBOX: Гнучке розташування елементів в рядок */
+    display: flex; 
+    justify-content: center;
+    flex-wrap: wrap; /* Дозволяє пунктам переноситись на новий рядок на малих екранах */
+    gap: 1rem; /* Відносна одиниця для пробілу */
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+#site-nav li {
+    margin: 0 5px;
+}
+
+#site-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+#site-nav a:hover {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+/* Стилізація Футера */
+#site-footer {
+    grid-area: footer; /* Призначаємо область для Grid */
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 15px 20px;
+    text-align: center;
+    margin-top: auto;
+}
+
+/* Стилізація Секцій-Карток (Форми) */
+.auth-container {
+    background-color: var(--card-bg);
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Тінь */
+}
+
+.auth-container h2 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Mobile-First: Single-column layout (Flexbox/Default) */
+.two-column-form {
+    /* На мобільних: форма йде в одну колонку (перевизначаємо Grid) */
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px;
+}
+
+/* Стилізація Полів Введення та Лейблів */
+.form-field {
+    margin-bottom: 10px; /* Зменшуємо відступи */
+}
+
+label {
+    display: block; /* Щоб займали по ширині */
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="text"], 
+input[type="email"], 
+input[type="password"],
+input[type="date"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Псевдоклас: Підсвітка при фокусі */
+input:focus {
+    border-color: var(--accent-color); /* Змінено на акцентний колір */
+    box-shadow: 0 0 5px rgba(252, 163, 17, 0.5); /* Тінь акцентного кольору */
+    outline: none; /* Прибираємо стандартну рамку фокусу */
+}
+
+/* Стилізація Контентних Карток (Article/Section) */
+.page-article, .section-block, aside {
+    background-color: var(--card-bg);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); 
+}
+
+.page-article h2, .section-block h3, aside h4 {
+    color: var(--accent-color);
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+/* Адаптивні зображення всередині контенту */
+article img, section img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 10px 0;
+    border-radius: var(--border-radius);
+}
+
+/* Стилізація кнопок (для повноти, хоча це було в ЛР5) */
+.button-group button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.submit-btn {
+    background-color: var(--primary-color);
+    color: #fff;
+    margin-right: 10px;
+}
+
+.clear-btn {
+    background-color: #ccc;
+    color: var(--text-color);
+}
+
+.submit-btn:hover {
+    background-color: #1f3764;
+}
+
+.submit-btn:active {
+    transform: translateY(1px);
+}
+
+/* Додаткова стилізація для псевдоелемента */
+.page-article h2::before {
+    color: var(--accent-color);
+}
+
+/* МЕДІА-ЗАПИТИ: АДАПТИВНІСТЬ */
+
+/* БРЕЙКПОІНТ 1: ПЛАНШЕТИ (min-width: 768px) */
+@media (min-width: 768px) {
+    
+    /* CSS GRID: Зміна загального макету сторінки на двоколонковий */
+    body {
+        grid-template-areas: 
+            "header header"
+            "nav nav"
+            "content sidebar" /* Дві колонки: основний контент та сайдбар */
+            "footer footer";
+        /* grid-template-columns: 3fr 1fr; — Контент ширше сайдбара */
+        grid-template-columns: minmax(500px, 3fr) 1fr; /* Використання minmax() та fr */
+        gap: 10px; 
+    }
+    
+    /* Форма Реєстрації: Зміна на двоколонковий Grid */
+    .two-column-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr; 
+        gap: 20px;
+    }
+    
+    /* Кнопки займають всю ширину форми у Grid */
+    .two-column-form .button-group {
+        grid-column: 1 / 3; 
+    }
+    
+    /* Стилізація aside (переміщуємо в окрему Grid-область) */
+    aside {
+        grid-area: sidebar;
+        margin: 20px 0;
+    }
+
+    /* Навігація: вирівнюємо пункти по лівому краю */
+    #site-nav ul {
+        justify-content: flex-start;
+        padding-left: 20px;
+    }
+}
+
+/* БРЕЙКПОІНТ 2: ДЕСКТОПИ (min-width: 1200px) */
+@media (min-width: 1200px) {
+    
+    /* CSS GRID: Зміна макету на три колонки */
+    body {
+        grid-template-areas: 
+            "header header header"
+            "nav nav nav"
+            "sidebar content content" /* Сайдбар зліва, контент займає 2 колонки */
+            "footer footer footer";
+        /* grid-template-columns: 250px 1fr 1fr; — Фіксований сайдбар та 2 гнучкі колонки */
+        grid-template-columns: 1fr 3fr 3fr; 
+    }
+}
+
+/* СТИЛІ ДЛЯ ЛР7: ДИНАМІЧНИЙ БЛОГ (ES6) */
+
+.toolbar {
+    /* FLEXBOX для вирівнювання елементів керування */
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    flex-wrap: wrap; /* Добавляем адаптивность */
+}
+
+/* CSS GRID для відображення карточок постів */
+.blog-posts {
+    display: grid;
+    gap: 20px;
+    /* Адаптивний Grid: minmax(мін.ширина, макс.ширина) */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+}
+
+.post {
+    background: #e6eceb;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid var(--accent-color);
+    transition: transform 0.2s;
+}
+
+.post:hover {
+    transform: translateY(-3px);
+}
+
+.post h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.post .meta {
+    font-size: 0.9rem;
+    color: #0e0404;
+    margin-bottom: 10px;
+}
+
+.tags span {
+    background: var(--bg-color);
+    color: var(--text-color);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    margin-right: 5px;
+    font-size: 0.8em;
+}
+
+.counter {
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    display: block;
+}
+
+.btn {
+    padding: 8px 12px;
+    border: 1px solid var(--primary-color);
+    background-color: transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* Псевдоклас для активної кнопки і при наведенні */
+.btn:hover, .btn[aria-pressed="true"] {
+    background-color: var(--primary-color);
+    color: #fff;
+}

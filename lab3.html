@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>ЛР3: Семантика — Ялижко Анісія</title>
+    
+    <meta name="description" content="Лабораторна робота 3: Семантична розмітка та валідність HTML.">
+    
+    <link rel="stylesheet" href="style/style.css"> 
+    
+</head>
+<body>
+    
+    <header id="site-header">
+        <h1>Ялижко Анісія — Студентка ІН-31</h1>
+        <p>Практикую використання семантичної розмітки HTML5.</p>
+        
+        <img src="./assets/assetsavatar.jpg" 
+             alt="Фото автора: Ялижко Анісія" 
+             title="Власник сторінки"
+             width="100" height="100"
+             fetchpriority="high">
+    </header>
+
+    <nav id="site-nav">
+        <ul>
+            <li><a href="#about">Про мене</a></li>
+            <li><a href="#blog-section">Мої Публікації</a></li>
+            <li><a href="#contacts">Контакти</a></li>
+            <li><a href="#login-form" class="auth-link">Login</a></li>
+            <li><a href="#registration-form" class="auth-link">Registration</a></li>
+        </ul>
+    </nav>
+    
+   <main id="site-content">
+        
+        <section id="registration-form" class="auth-container">
+            <h2>Реєстрація (Registration)</h2>
+            <form action="#" method="POST" id="registrationForm" class="two-column-form">
+                
+                <div class="column-group left-column">
+                    <div class="form-field">
+                        <label for="reg-surname">Прізвище:</label>
+                        <input type="text" id="reg-surname" name="surname" required 
+                               placeholder="Іваненко">
+                    </div>
+                    
+                    <div class="form-field">
+                        <label for="reg-name">Ім'я:</label>
+                        <input type="text" id="reg-name" name="name" required 
+                               placeholder="Іван" autofocus>
+                    </div>
+                    
+                    <div class="form-field">
+                        <label for="reg-patronymic">По батькові:</label>
+                        <input type="text" id="reg-patronymic" name="patronymic" 
+                               placeholder="Іванович">
+                    </div>
+                </div>
+
+                <div class="column-group right-column">
+                    <div class="form-field">
+                        <label for="reg-date">Дата народження:</label>
+                        <input type="date" id="reg-date" name="birthdate" required>
+                    </div>
+                    
+                    <div class="form-field">
+                        <label for="reg-email">Електронна адреса:</label>
+                        <input type="email" id="reg-email" name="email" required 
+                               placeholder="user@example.com">
+                    </div>
+                    
+                    <div class="form-field">
+                        <label for="reg-password">Пароль:<span title="Введіть свій пароль"></span>:</label>
+                        <input type="password" id="reg-password" name="password" 
+                               placeholder="Ваш пароль">
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button type="submit" class="submit-btn">Зареєструвати</button>
+                    <button type="reset" class="clear-btn">Відмінити</button>
+                </div>
+            </form>
+        </section>
+
+
+        <section id="login-form" class="auth-container">
+            <h2>Авторизація (Login)</h2>
+            <form action="#" method="POST" id="loginForm" class="auth-form">
+                
+                <div class="form-field">
+                    <label for="login-email">Email:</label>
+                    <input type="email" id="login-email" name="email" required 
+                           placeholder="name@example.com" title="Ваш email для входу">
+                </div>
+
+                <div class="form-field">
+                    <label for="login-pass">Пароль:</label>
+                    <input type="password" id="login-pass" name="password" required 
+                           minlength="8" title="Мінімум 8 символів">
+                </div>
+
+                <div class="form-field">
+                    <input type="checkbox" id="login-remember" name="remember" checked>
+                    <label for="login-remember">Запам'ятати мене</label>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="submit-btn">Увійти</button>
+                    <button type="reset" class="clear-btn">Очистити</button>
+                </div>
+            </form>
+        </section>
+        
+        <article id="about" class="page-article">
+            <h2>Про мене</h2>
+            <p>Я студентка 3 курсу і вивчаю основи веброзробки. Окрім отримання вищої освіти займаюсь моделінгом вже понад 5 років і працюю в країнах Азії і Європи.</p>
+            <p> Головна мета — навчитися створювати не тільки гарні, але й технічно правильні та доступні вебсторінки.</p>
+            <p>Ця сторінка демонструє використання семантичних тегів HTML5.</p>
+            
+            <figure>
+                <img src="assets/assetsskillicon.PNG" 
+                 alt="PFW SS26" 
+                 title="Займаюсь моделінгом по всьому світу" 
+                 width="300" height="350"
+                 loading="lazy"
+                 srcset="assets/assetsskillicon-small.png 480w, assets/assetsskillicon.PNG 800w" 
+                 sizes="(max-width: 600px) 100vw, 80vw">
+                <figcaption> Paris Fashion Week. Shiatzy Chen Fashion Show SS2026. </figcaption>
+            </figure>
+        </article>
+
+        <section id="blog-section" class="content-block">
+            <h2> Мої Публікації </h2>
+            
+            <div class="toolbar" id="toolbar">
+                <button class="btn" id="btnAll" aria-pressed="true">Усі</button>
+                <span style="margin-left:auto"></span>
+                <input id="searchTitle" class="input" type="search" placeholder="Знайти за назвою…" aria-label="Пошук статті за назвою">
+                <button class="btn" id="searchBtn">Знайти</button>
+            </div>
+            
+            <p class="counter" id="counter" aria-live="polite">Кількість статей: 0</p>
+            
+            <section id="blog-posts" class="blog-posts"></section>
+        </section>
+
+        <aside id="contacts" class="sidebar-block">
+            <h4>Контакти</h4>
+            <p> Телеграм @aniseunok </p>
+        </aside>
+
+    </main>
+    
+    <footer id="site-footer" class="page-footer">
+        <address>
+            <p>Email: <a href="mailto:your.email@example.com">anisiya.sumy.ua@gmail.com</a></p>
+            <small>&copy; 2025. Yalyzhko Anisiia. ЛР3.</small>
+        </address>
+    </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
